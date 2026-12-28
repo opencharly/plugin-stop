@@ -6,13 +6,17 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"os"
 	"slices"
 	"strings"
 	"testing"
 
+	"cuelang.org/go/cue"
+	"cuelang.org/go/cue/cuecontext"
 	"github.com/opencharly/sdk/plugintest"
 	"github.com/opencharly/spec/callerror"
 	pb "github.com/opencharly/spec/proto"
+	"github.com/opencharly/spec/schemacompose"
 )
 
 func TestTheRepositorySaysWhatThePluginDescribes(t *testing.T) {
@@ -29,6 +33,26 @@ func TestTheCommandTakesOneDeployment(t *testing.T) {
 			`{deployment: "web", force: true}`: false,
 		},
 	})
+}
+
+// Every kind of deployment, as the design lists them (DESIGN section 2, D-CLI-1): the attribute is the one list of the
+// kinds that the command takes (D-VAL-2).
+func TestTheCommandTakesEveryKindOfDeployment(t *testing.T) {
+	module, err := schemacompose.ServedSchema(cuecontext.New(), os.DirFS("."), "schema")
+	if err != nil {
+		t.Fatal(err)
+	}
+	argument := module.LookupPath(cue.MakePath(cue.Def("#StopArgument"), cue.Str("deployment").Required()))
+	reference := argument.Attribute("ref")
+	var kinds []string
+	for i := range reference.NumArgs() {
+		kind, _ := reference.Arg(i)
+		kinds = append(kinds, kind)
+	}
+	slices.Sort(kinds)
+	if want := []string{"agent", "kubernetes", "local", "pod", "vm", "volume"}; !slices.Equal(kinds, want) {
+		t.Errorf("the argument takes the kinds %q, want %q (%v)", kinds, want, argument.Err())
+	}
 }
 
 // core stands for charly: every node is of one kind, and it keeps each transition it is asked for.

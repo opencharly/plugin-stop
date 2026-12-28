@@ -18,7 +18,7 @@ state, it is ended by force (D-DEP-12 in [`DESIGN.md`](https://github.com/opench
 If another charly command is changing the same deployment, `charly stop` changes nothing and ends with an error that names
 the other command's process. Wait until that one has ended, and run `charly stop` again.
 
-To remove a deployment together with its disk, use `charly deploy del web` instead.
+To remove the deployment, use `charly deploy del web` instead. The volumes written inside it are removed with it (D-VOL-5).
 
 ## Develop
 
