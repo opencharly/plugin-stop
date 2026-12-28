@@ -6,19 +6,23 @@ The command `charly stop` stops a running deployment. Its disk is kept, and `cha
 $ charly stop web
 ```
 
-`web` is the name of a deployment in the project's `charly.yml`, such as a pod or a virtual machine. For a deployment that is
-written inside another one, put the outer name first: `charly stop lab.db` stops `db` inside `lab`.
+`web` is the name of a deployment, such as a pod or a virtual machine: one that you made on this machine with
+`charly deploy add`, or one that is written in the project's `charly.yml`. For a deployment that is written inside another
+one, put the outer name first: `charly stop lab.db` stops `db` inside `lab`.
+
+A deployment is first asked to end, and has 90 seconds for it. Where its services state a `stop_timeout` in `charly.yml`, it has
+the longest of those times in place of the 90 seconds. What still runs then is ended by force.
 
 The command waits until the deployment has stopped, then ends with exit code 0 and prints nothing. If the deployment cannot be
-stopped, the command says why and ends with exit code 1.
-
-A deployment is first asked to end. If it still runs after 90 seconds, or after the longest `stop_timeout` that its services
-state, it is ended by force (D-DEP-12 in [`DESIGN.md`](https://github.com/opencharly/opencharly/blob/main/DESIGN.md)).
+stopped, or has not stopped after 10 minutes, the command says why and ends with exit code 1.
 
 If another charly command is changing the same deployment, `charly stop` changes nothing and ends with an error that names
 the other command's process. Wait until that one has ended, and run `charly stop` again.
 
-To remove the deployment, use `charly deploy del web` instead. The volumes written inside it are removed with it (D-VOL-5).
+To remove the deployment, use `charly deploy del web` instead. That deletes data, so read first
+[what it removes](https://github.com/opencharly/plugin-deploy#readme).
+
+How a stop ends is the rule D-DEP-12 in [`DESIGN.md`](https://github.com/opencharly/opencharly/blob/main/DESIGN.md).
 
 ## Develop
 
