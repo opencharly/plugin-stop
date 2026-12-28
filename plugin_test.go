@@ -112,7 +112,7 @@ func TestAStopThatFailsSaysWhy(t *testing.T) {
 }
 
 func TestNothingIsStoppedWhereTheNodeIsUnknown(t *testing.T) {
-	host := &core{kind: "pod", noNode: callerror.Errorf("denied", `no node is named "web"`)}
+	host := &core{kind: "pod", noNode: callerror.Errorf("not_found", `no node is named "web"`)}
 	stdout, stderr, exit := call(t, plugintest.Start(t, "./cmd/serve", host), "web")
 	if exit != 1 || stdout != "" || !strings.Contains(stderr, `no node is named "web"`) || len(host.askedFor) != 0 {
 		t.Errorf("exit status %d, stdout %q, stderr %q, asked for %q", exit, stdout, stderr, host.askedFor)
