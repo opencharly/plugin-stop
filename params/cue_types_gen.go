@@ -13,6 +13,8 @@ type StopSubcommand struct {
 
 	Mutates bool `yaml:"mutates,omitempty" json:"mutates"`
 
+	Interactive bool `yaml:"interactive,omitempty" json:"interactive"`
+
 	Argument StopArgument `yaml:"argument,omitempty" json:"argument"`
 
 	Place []any/* CUE closed list */ `yaml:"place,omitempty" json:"place"`

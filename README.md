@@ -11,9 +11,10 @@ $ charly stop web
 one, put the outer name first: `charly stop lab.db` stops `db` inside `lab`.
 
 A deployment is first asked to end, and has 90 seconds for it. Where its services state a `stop_timeout` in `charly.yml`, it has
-the longest of those times in place of the 90 seconds. What still runs then is ended by force.
+the longest of those times in place of the 90 seconds. What still runs then is ended by force,
+and one line says so: `web: stop: still ran after 1m30s, so it was ended by force`. A stop without force prints nothing.
 
-The command waits until the deployment has stopped, then ends with exit code 0 and prints nothing. If the deployment cannot be
+The command waits until the deployment has stopped, by itself or by force, and ends with exit code 0. If the deployment cannot be
 stopped, or has not stopped after 10 minutes, the command says why and ends with exit code 1.
 
 If another charly command is changing the same deployment, `charly stop` changes nothing and ends with an error that names
