@@ -3,9 +3,9 @@ module github.com/opencharly/plugin-stop
 go 1.27.5
 
 require (
-	cuelang.org/go v0.18.0
-	github.com/opencharly/sdk v0.2026362.1814
-	github.com/opencharly/spec v0.2026362.1625
+	cuelang.org/go v0.18.1
+	github.com/opencharly/sdk v0.2026365.814
+	github.com/opencharly/spec v0.2026365.209
 )
 
 require (
